@@ -5,9 +5,14 @@ Correlates energy consumption data with system logs to detect anomalies
 
 import json
 import os
+import logging
 from datetime import datetime, timedelta
-from typing import Dict, List, Tuple, Optional
+from typing import Dict, List, Tuple
 import numpy as np
+
+# Configure logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 
 class CorrelationEngine:
@@ -33,7 +38,8 @@ class CorrelationEngine:
         with open(filename, 'r') as f:
             try:
                 return json.load(f)
-            except json.JSONDecodeError:
+            except json.JSONDecodeError as e:
+                logger.warning(f"Failed to decode JSON from {filename}: {e}")
                 return []
     
     def load_logs(self, date: str = None) -> List[Dict]:
@@ -49,7 +55,8 @@ class CorrelationEngine:
         with open(filename, 'r') as f:
             try:
                 return json.load(f)
-            except json.JSONDecodeError:
+            except json.JSONDecodeError as e:
+                logger.warning(f"Failed to decode JSON from {filename}: {e}")
                 return []
     
     def correlate_by_device(self, device_id: str, 
@@ -168,7 +175,10 @@ class CorrelationEngine:
                 if std_score > 0:
                     z_score = (score - mean_score) / std_score
                 else:
+                    # When all scores are identical, check absolute threshold
                     z_score = 0
+                    if score < 20:  # No anomaly if score is low and uniform
+                        continue
                 
                 if abs(z_score) > threshold or score > 20:
                     anomaly = {

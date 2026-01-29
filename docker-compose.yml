@@ -14,8 +14,9 @@ services:
     restart: unless-stopped
 
   # Optional: Wazuh Manager (uncomment to use real Wazuh)
+  # IMPORTANT: Change all passwords before deploying!
   # wazuh:
-  #   image: wazuh/wazuh-odfe:4.7.0
+  #   image: wazuh/wazuh-odfe:4.7.0  # Consider updating to latest version
   #   hostname: wazuh-manager
   #   restart: always
   #   ports:
@@ -26,13 +27,13 @@ services:
   #   environment:
   #     - INDEXER_URL=https://wazuh.indexer:9200
   #     - INDEXER_USERNAME=admin
-  #     - INDEXER_PASSWORD=SecretPassword
+  #     - INDEXER_PASSWORD=${WAZUH_INDEXER_PASSWORD:-CHANGE_ME}  # Set via env var
   #     - FILEBEAT_SSL_VERIFICATION_MODE=full
   #     - SSL_CERTIFICATE_AUTHORITIES=/etc/ssl/root-ca.pem
   #     - SSL_CERTIFICATE=/etc/ssl/filebeat.pem
   #     - SSL_KEY=/etc/ssl/filebeat.key
-  #     - API_USERNAME=wazuh
-  #     - API_PASSWORD=wazuh
+  #     - API_USERNAME=${WAZUH_API_USERNAME:-wazuh-admin}  # Set via env var
+  #     - API_PASSWORD=${WAZUH_API_PASSWORD:-CHANGE_ME}  # Set via env var
   #   volumes:
   #     - wazuh_api_configuration:/var/ossec/api/configuration
   #     - wazuh_etc:/var/ossec/etc

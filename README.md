@@ -212,4 +212,4 @@ ali0761
 
 - [Wazuh Dokümantasyonu](https://documentation.wazuh.com/)
 - [Isolation Forest Algoritması](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html)
-- [IoT Güvenlik En İyi Uygulamaları](https://www.iotsecurityfoundation.org/
+- [IoT Güvenlik En İyi Uygulamaları](https://www.iotsecurityfoundation.org/)

@@ -63,10 +63,12 @@ anomaly_detection:
 siem:
   type: "local"  # "local" or "wazuh"
   wazuh:
+    # Use environment variables for credentials:
+    # WAZUH_API_URL, WAZUH_USERNAME, WAZUH_PASSWORD
     api_url: "https://localhost:55000"
-    username: "wazuh"
-    password: "wazuh"
-    verify_ssl: false
+    username: ""  # Set via WAZUH_USERNAME env var
+    password: ""  # Set via WAZUH_PASSWORD env var
+    verify_ssl: true  # Set to false only in dev/testing (WARNING: security risk)
 
 # Data Storage
 storage:

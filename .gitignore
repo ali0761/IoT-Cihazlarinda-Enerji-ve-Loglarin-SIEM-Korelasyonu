@@ -50,3 +50,7 @@ models/*.pkl
 
 # Config (but keep templates)
 config/*.local.yml
+
+# Environment variables
+.env
+!.env.example

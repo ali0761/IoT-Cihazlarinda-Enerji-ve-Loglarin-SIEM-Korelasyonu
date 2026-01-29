@@ -12,15 +12,31 @@ from datetime import datetime
 class WazuhIntegration:
     """Integration with Wazuh SIEM"""
     
-    def __init__(self, wazuh_api_url: str = "https://localhost:55000", 
-                 username: str = "wazuh", 
-                 password: str = "wazuh"):
-        self.api_url = wazuh_api_url
-        self.username = username
-        self.password = password
+    def __init__(self, wazuh_api_url: str = None, 
+                 username: str = None, 
+                 password: str = None,
+                 verify_ssl: bool = True):
+        """
+        Initialize Wazuh integration.
+        
+        Args:
+            wazuh_api_url: Wazuh API URL (use env var WAZUH_API_URL if not provided)
+            username: Wazuh username (use env var WAZUH_USERNAME if not provided)
+            password: Wazuh password (use env var WAZUH_PASSWORD if not provided)
+            verify_ssl: Whether to verify SSL certificates (default: True)
+        """
+        import os
+        self.api_url = wazuh_api_url or os.getenv('WAZUH_API_URL', 'https://localhost:55000')
+        self.username = username or os.getenv('WAZUH_USERNAME', 'wazuh')
+        self.password = password or os.getenv('WAZUH_PASSWORD', 'wazuh')
         self.token = None
         self.session = requests.Session()
-        self.session.verify = False  # For demo purposes
+        self.session.verify = verify_ssl  # Configurable SSL verification
+        
+        if not verify_ssl:
+            import warnings
+            warnings.warn("SSL certificate verification is disabled. This should only be used in development/testing environments.", 
+                         SecurityWarning)
         
     def authenticate(self) -> bool:
         """Authenticate with Wazuh API"""
