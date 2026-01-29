@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data files (but keep directory structure)
+data/logs/*.json
+data/logs/*.log
+data/energy_data/*.json
+
+# Models
+models/*.pkl
+
+# Temporary files
+/tmp/
+*.tmp
+
+# Config (but keep templates)
+config/*.local.yml
+
+# Environment variables
+.env
+!.env.example

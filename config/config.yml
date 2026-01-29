@@ -1,0 +1,78 @@
+# System Configuration
+system:
+  name: "IoT Energy and Log Correlation System"
+  version: "1.0.0"
+
+# Device Configuration
+devices:
+  sensors:
+    - id: "sensor_001"
+      type: "temperature_sensor"
+      base_power: 2.5
+    - id: "sensor_002"
+      type: "humidity_sensor"
+      base_power: 2.0
+    - id: "sensor_003"
+      type: "motion_sensor"
+      base_power: 1.5
+  
+  actuators:
+    - id: "actuator_001"
+      type: "smart_light"
+      base_power: 10.0
+    - id: "actuator_002"
+      type: "smart_thermostat"
+      base_power: 5.0
+  
+  cameras:
+    - id: "camera_001"
+      type: "security_camera"
+      base_power: 15.0
+
+# Monitoring Configuration
+monitoring:
+  energy:
+    collection_interval: 5  # seconds
+    data_retention_days: 30
+  
+  logs:
+    collection_interval: 5  # seconds
+    data_retention_days: 30
+    formats:
+      - json
+      - text
+
+# Correlation Configuration
+correlation:
+  time_window: 60  # seconds
+  analysis_interval: 60  # seconds
+  anomaly_threshold: 2.0  # standard deviations
+
+# Anomaly Detection Configuration
+anomaly_detection:
+  ml:
+    enabled: false  # Enable after training
+    contamination: 0.1
+    model_path: "models/anomaly_detector.pkl"
+  
+  rules:
+    enabled: true
+    high_power_threshold: 30  # watts
+    
+# SIEM Configuration
+siem:
+  type: "local"  # "local" or "wazuh"
+  wazuh:
+    # Use environment variables for credentials:
+    # WAZUH_API_URL, WAZUH_USERNAME, WAZUH_PASSWORD
+    api_url: "https://localhost:55000"
+    username: ""  # Set via WAZUH_USERNAME env var
+    password: ""  # Set via WAZUH_PASSWORD env var
+    verify_ssl: true  # Set to false only in dev/testing (WARNING: security risk)
+
+# Data Storage
+storage:
+  base_dir: "data"
+  energy_data_dir: "data/energy_data"
+  logs_dir: "data/logs"
+  models_dir: "models"
