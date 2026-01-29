@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  iot-monitor:
+    build: .
+    container_name: iot-energy-monitor
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./config:/app/config
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python main.py --mode monitor --interval 10 --analysis-interval 60
+    restart: unless-stopped
+
+  # Optional: Wazuh Manager (uncomment to use real Wazuh)
+  # wazuh:
+  #   image: wazuh/wazuh-odfe:4.7.0
+  #   hostname: wazuh-manager
+  #   restart: always
+  #   ports:
+  #     - "1514:1514"
+  #     - "1515:1515"
+  #     - "514:514/udp"
+  #     - "55000:55000"
+  #   environment:
+  #     - INDEXER_URL=https://wazuh.indexer:9200
+  #     - INDEXER_USERNAME=admin
+  #     - INDEXER_PASSWORD=SecretPassword
+  #     - FILEBEAT_SSL_VERIFICATION_MODE=full
+  #     - SSL_CERTIFICATE_AUTHORITIES=/etc/ssl/root-ca.pem
+  #     - SSL_CERTIFICATE=/etc/ssl/filebeat.pem
+  #     - SSL_KEY=/etc/ssl/filebeat.key
+  #     - API_USERNAME=wazuh
+  #     - API_PASSWORD=wazuh
+  #   volumes:
+  #     - wazuh_api_configuration:/var/ossec/api/configuration
+  #     - wazuh_etc:/var/ossec/etc
+  #     - wazuh_logs:/var/ossec/logs
+  #     - wazuh_queue:/var/ossec/queue
+  #     - wazuh_var_multigroups:/var/ossec/var/multigroups
+  #     - wazuh_integrations:/var/ossec/integrations
+  #     - wazuh_active_response:/var/ossec/active-response/bin
+  #     - wazuh_agentless:/var/ossec/agentless
+  #     - wazuh_wodles:/var/ossec/wodles
+
+volumes:
+  wazuh_api_configuration:
+  wazuh_etc:
+  wazuh_logs:
+  wazuh_queue:
+  wazuh_var_multigroups:
+  wazuh_integrations:
+  wazuh_active_response:
+  wazuh_agentless:
+  wazuh_wodles:
